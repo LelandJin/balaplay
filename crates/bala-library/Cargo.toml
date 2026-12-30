@@ -7,7 +7,7 @@ description = "Headless media library, filename parser, multi-protocol VFS, SQLi
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }
-quick-xml = "0.37"
+quick-xml = "0.43"
 regex = "1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 rusqlite = { version = "0.32", features = ["bundled"] }
