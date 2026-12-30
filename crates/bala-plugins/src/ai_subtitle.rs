@@ -376,7 +376,7 @@ pub fn render_bilingual_ass(cues: &[SubtitleCue], title: Option<&str>) -> String
     let script_title = title
         .map(str::trim)
         .filter(|s| !s.is_empty())
-        .unwrap_or("KuroPlay AI Bilingual Subtitles");
+        .unwrap_or("BalaPlay AI Bilingual Subtitles");
 
     let mut out = String::with_capacity(1024 + cues.len() * 128);
     out.push_str("[Script Info]\n");
@@ -696,7 +696,7 @@ pub async fn transcribe_with_whisper(
 ) -> Result<Vec<SubtitleCue>, AiSubtitleError> {
     match backend {
         WhisperBackend::WhisperCppCli { bin_path, .. } => {
-            let output_prefix = work_dir.join("kuro_whisper_out");
+            let output_prefix = work_dir.join("bala_whisper_out");
             let args = build_whisper_cli_args(backend, wav_path, &output_prefix, language)
                 .ok_or_else(|| {
                     AiSubtitleError::Config("failed to build whisper-cli arguments".to_string())
@@ -724,7 +724,7 @@ pub async fn transcribe_with_whisper(
                 ));
             }
             let wav_bytes = tokio::fs::read(wav_path).await?;
-            let boundary = "----KuroPlayWhisperBoundary7MA4YWxkTrZu0gW";
+            let boundary = "----BalaPlayWhisperBoundary7MA4YWxkTrZu0gW";
             let mut body = Vec::with_capacity(wav_bytes.len() + 512);
             body.extend_from_slice(
                 format!(
@@ -793,7 +793,7 @@ pub async fn generate_bilingual_subtitle_file(
         .ffmpeg_path
         .clone()
         .unwrap_or_else(|| PathBuf::from("ffmpeg"));
-    let work_dir = std::env::temp_dir().join("kuroplay-ai-sub");
+    let work_dir = std::env::temp_dir().join("balaplay-ai-sub");
     tokio::fs::create_dir_all(&work_dir).await?;
 
     let wav_path = work_dir.join(format!("extract_{}.wav", std::process::id()));
@@ -830,7 +830,7 @@ pub async fn generate_bilingual_subtitle_file(
     let title = media_path
         .file_stem()
         .and_then(|s| s.to_str())
-        .map(|s| format!("{s} (KuroPlay AI Bilingual)"));
+        .map(|s| format!("{s} (BalaPlay AI Bilingual)"));
     let ass_content = render_bilingual_ass(&final_cues, title.as_deref());
 
     if let Some(parent) = output_ass.parent() {

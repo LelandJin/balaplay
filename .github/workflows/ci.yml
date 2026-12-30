@@ -71,7 +71,7 @@ jobs:
       - name: Ensure frontendDist stub exists for Tauri compile-time check
         run: |
           mkdir -p dist
-          printf '<!doctype html><html><body>KuroPlay</body></html>\n' > dist/index.html
+          printf '<!doctype html><html><body>BalaPlay</body></html>\n' > dist/index.html
 
       - name: Check formatting
         run: cargo fmt --all -- --check

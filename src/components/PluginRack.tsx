@@ -17,7 +17,7 @@ import type {
   HardwareProfile,
   PluginSlotInfo,
   ShaderPresetId,
-} from '../types/kuro';
+} from '../types/bala';
 
 interface PluginRackProps {
   plugins: PluginSlotInfo[];
@@ -34,7 +34,7 @@ const SHADER_PRESETS: Array<{ id: ShaderPresetId; name: string; desc: string }> 
   { id: 'Anime4kModeA', name: 'Anime4K Mode A (HQ)', desc: '强线条重建 + 去模糊，专攻 720p/1080p 老番' },
   { id: 'Anime4kModeB', name: 'Anime4K Mode B', desc: '温和去噪与清晰度增强，适合现代新番 BDRip' },
   { id: 'Anime4kModeC', name: 'Anime4K Mode C', desc: '轻量极速超分，低 GPU 占用' },
-  { id: 'Custom', name: '自定义 .glsl 管线', desc: '从 %LOCALAPPDATA%\\KuroPlay\\shaders 加载自定义链' },
+  { id: 'Custom', name: '自定义 .glsl 管线', desc: '从 %LOCALAPPDATA%\\BalaPlay\\shaders 加载自定义链' },
 ];
 
 export function PluginRack({
@@ -72,7 +72,7 @@ export function PluginRack({
   const targetFps = Number(interpSlot?.config.target_fps ?? Math.round(hardware?.refresh_hz ?? 60)) as 60 | 120 | 240;
   const useTensorRt = Boolean(interpSlot?.config.use_tensorrt ?? Boolean(hardware?.supports_cuda));
   const shaderPreset = String(shaderSlot?.config.preset ?? 'ArtCnn') as ShaderPresetId;
-  const shaderDir = String(shaderSlot?.config.shader_dir ?? '%LOCALAPPDATA%\\KuroPlay\\shaders');
+  const shaderDir = String(shaderSlot?.config.shader_dir ?? '%LOCALAPPDATA%\\BalaPlay\\shaders');
 
   const handleSaveAiSub = async () => {
     if (!aiSlot) return;
@@ -103,7 +103,7 @@ export function PluginRack({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto kuro-scroll bg-black">
+    <div className="flex-1 overflow-y-auto bala-scroll bg-black">
       <div className="mx-auto max-w-[1360px] space-y-8 px-8 py-8">
         <div className="border-b border-white/[0.08] pb-5">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-300">
@@ -114,7 +114,7 @@ export function PluginRack({
             本地 AI 字幕 · RIFE 补帧 · GLSL 着色器插件架
           </h1>
           <p className="mt-1 text-xs text-white/55">
-            全部插件槽位由 Rust `kuro-plugins` 驱动，零云端强制依赖，支持本机 CPU / NCNN / 可选 CUDA·TensorRT 与本地大模型网关。
+            全部插件槽位由 Rust `bala-plugins` 驱动，零云端强制依赖，支持本机 CPU / NCNN / 可选 CUDA·TensorRT 与本地大模型网关。
           </p>
         </div>
 
@@ -403,7 +403,7 @@ export function PluginRack({
               <span className="inline-flex items-center gap-1.5 text-emerald-300">
                 <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
                 {interpMode === 'VapourSynthRife'
-                  ? `vf=vapoursynth=kuro_rife_${targetFps}fps.vpy (${useTensorRt ? 'TensorRT FP16' : 'NCNN'})`
+                  ? `vf=vapoursynth=bala_rife_${targetFps}fps.vpy (${useTensorRt ? 'TensorRT FP16' : 'NCNN'})`
                   : interpMode === 'MpvSmooth'
                     ? 'video-sync=display-resample · interpolation=yes · tscale=oversample'
                     : '原生 23.976fps 电影节拍输出（无插帧）'}

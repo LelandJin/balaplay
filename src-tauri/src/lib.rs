@@ -1,4 +1,4 @@
-//! KuroPlay Tauri v2 desktop shell wiring UI IPC commands to headless [`kuro_core::KuroCore`].
+//! BalaPlay Tauri v2 desktop shell wiring UI IPC commands to headless [`bala_core::BalaCore`].
 
 pub mod commands;
 pub mod win_embed;
@@ -6,13 +6,13 @@ pub mod win_embed;
 use std::path::Path;
 use std::sync::Arc;
 
-use kuro_core::{KuroCore, KuroCoreConfig};
+use bala_core::{BalaCore, BalaCoreConfig};
 use tauri::{Manager, WindowEvent};
 use tracing::{info, warn};
 
 use crate::commands::ShellState;
 
-/// Resolves an optional initial media file path passed via CLI argument (`kuroplay.exe <video>`).
+/// Resolves an optional initial media file path passed via CLI argument (`balaplay.exe <video>`).
 pub fn resolve_cli_open_path<I, S>(args: I) -> Option<String>
 where
     I: IntoIterator<Item = S>,
@@ -38,7 +38,7 @@ where
     }
 }
 
-/// Launches the KuroPlay Tauri v2 desktop application.
+/// Launches the BalaPlay Tauri v2 desktop application.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let _ = tracing_subscriber::fmt()
@@ -53,11 +53,11 @@ pub fn run() {
         info!(path = %path, "initial CLI media file detected");
     }
 
-    let core = match KuroCore::new(KuroCoreConfig::default()) {
+    let core = match BalaCore::new(BalaCoreConfig::default()) {
         Ok(c) => Arc::new(c),
         Err(err) => {
-            warn!(error = %err, "falling back to in-memory KuroCore");
-            Arc::new(KuroCore::in_memory().expect("in-memory KuroCore must initialize"))
+            warn!(error = %err, "falling back to in-memory BalaCore");
+            Arc::new(BalaCore::in_memory().expect("in-memory BalaCore must initialize"))
         }
     };
 
@@ -114,7 +114,7 @@ pub fn run() {
             commands::window_attach_mpv,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building KuroPlay Tauri application");
+        .expect("error while building BalaPlay Tauri application");
 
     app.run(move |_app_handle, event| {
         if let tauri::RunEvent::Exit = event {

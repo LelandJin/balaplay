@@ -1,13 +1,13 @@
-//! # kuro-core
+//! # bala-core
 //!
-//! UI-agnostic headless facade for **KuroPlay**.
+//! UI-agnostic headless facade for **BalaPlay**.
 //!
 //! Orchestrates:
-//! - [`kuro_mpv`] — Dynamic `libmpv-2.dll` v0.40+ controller, Auto-Quality Engine (Native HDR/DV,
+//! - [`bala_mpv`] — Dynamic `libmpv-2.dll` v0.40+ controller, Auto-Quality Engine (Native HDR/DV,
 //!   RTX VSR + True HDR, Anime4K/ArtCNN), OLED Burn-in Shield, and `Shift+I` telemetry.
-//! - [`kuro_library`] — Bilingual filename parser, multi-source VFS (Local/SMB/WebDAV/OpenList/
+//! - [`bala_library`] — Bilingual filename parser, multi-source VFS (Local/SMB/WebDAV/OpenList/
 //!   Emby/Jellyfin/Plex), SQLite WAL poster-wall store, and TMDB zh-CN metadata scraper.
-//! - [`kuro_plugins`] — Local AI Subtitle slot (Whisper + OpenAI-compatible local LLM -> bilingual
+//! - [`bala_plugins`] — Local AI Subtitle slot (Whisper + OpenAI-compatible local LLM -> bilingual
 //!   OLED `.ass`), Frame Interpolation slot (`mpv` smooth / VapourSynth RIFE), and GLSL Shader Rack.
 //!
 //! Zero UI / Tauri dependencies — can be embedded in Tauri, CLI tools, or headless daemons.
@@ -19,39 +19,39 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use tracing::{debug, warn};
 
-pub use kuro_library as library;
-pub use kuro_mpv as mpv;
-pub use kuro_plugins as plugins;
+pub use bala_library as library;
+pub use bala_mpv as mpv;
+pub use bala_plugins as plugins;
 
-pub use kuro_library::{
+pub use bala_library::{
     ItemPlaybackOverrides, LibraryManager, MediaItem, MediaKind, MediaSource, ParsedMedia,
     PosterWallQuery, ResumeRecord, ScanReport, SourceKind, TmdbMetadata,
 };
-pub use kuro_mpv::{
+pub use bala_mpv::{
     detect_hardware_profile, AutoQualityEngine, BackendMode, GpuVendor, HardwareProfile,
     MediaProbe, MpvConfig, MpvController, OledShieldConfig, PlaybackState, PlaybackStats,
     QualityMode, QualityPlan,
 };
-pub use kuro_plugins::{
+pub use bala_plugins::{
     AiSubtitleConfig, AiSubtitleResult, InterpolationConfig, InterpolationMode, PluginCategory,
     PluginRegistry, PluginSlotInfo, PluginStatus, RuntimeTools, ShaderPreset, ShaderRackConfig,
     SLOT_AI_SUBTITLE, SLOT_FRAME_INTERPOLATION, SLOT_GLSL_SHADERS,
 };
 
-/// Unified error type for headless [`KuroCore`] operations.
+/// Unified error type for headless [`BalaCore`] operations.
 #[derive(Debug, Error)]
-pub enum KuroCoreError {
+pub enum BalaCoreError {
     #[error("mpv engine error: {0}")]
-    Mpv(#[from] kuro_mpv::MpvError),
+    Mpv(#[from] bala_mpv::MpvError),
 
     #[error("library error: {0}")]
-    Library(#[from] kuro_library::LibraryError),
+    Library(#[from] bala_library::LibraryError),
 
     #[error("plugin error: {0}")]
-    Plugin(#[from] kuro_plugins::PluginError),
+    Plugin(#[from] bala_plugins::PluginError),
 
     #[error("ai subtitle error: {0}")]
-    AiSubtitle(#[from] kuro_plugins::AiSubtitleError),
+    AiSubtitle(#[from] bala_plugins::AiSubtitleError),
 
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
@@ -63,12 +63,12 @@ pub enum KuroCoreError {
     LockPoisoned(&'static str),
 }
 
-/// Convenience result alias for [`KuroCore`].
-pub type Result<T> = std::result::Result<T, KuroCoreError>;
+/// Convenience result alias for [`BalaCore`].
+pub type Result<T> = std::result::Result<T, BalaCoreError>;
 
-/// Initialization options for [`KuroCore`].
+/// Initialization options for [`BalaCore`].
 #[derive(Debug, Clone)]
-pub struct KuroCoreConfig {
+pub struct BalaCoreConfig {
     /// Directory for persistent database, generated VapourSynth scripts, and shader cache.
     pub data_dir: PathBuf,
     /// Optional explicit SQLite database path. `None` runs an in-memory database.
@@ -79,7 +79,7 @@ pub struct KuroCoreConfig {
     pub mpv: MpvConfig,
 }
 
-impl Default for KuroCoreConfig {
+impl Default for BalaCoreConfig {
     fn default() -> Self {
         let data_dir = default_data_dir();
         let db_path = Some(data_dir.join("library.db"));
@@ -95,11 +95,11 @@ impl Default for KuroCoreConfig {
     }
 }
 
-impl KuroCoreConfig {
+impl BalaCoreConfig {
     /// Creates an ephemeral in-memory configuration suited for unit/integration tests.
     pub fn in_memory() -> Self {
         Self {
-            data_dir: std::env::temp_dir().join("kuroplay-test"),
+            data_dir: std::env::temp_dir().join("balaplay-test"),
             db_path: None,
             tmdb_api_key: None,
             mpv: MpvConfig::default(),
@@ -135,8 +135,8 @@ pub struct CoreBootstrap {
     pub plugins: Vec<PluginSlotInfo>,
 }
 
-/// UI-agnostic headless orchestrator for KuroPlay.
-pub struct KuroCore {
+/// UI-agnostic headless orchestrator for BalaPlay.
+pub struct BalaCore {
     data_dir: PathBuf,
     mpv: Mutex<MpvController>,
     library: LibraryManager,
@@ -144,9 +144,9 @@ pub struct KuroCore {
     last_probe: RwLock<MediaProbe>,
 }
 
-impl KuroCore {
-    /// Initializes `KuroCore` with persistent SQLite WAL storage (or in-memory if `db_path` is `None`).
-    pub fn new(config: KuroCoreConfig) -> Result<Self> {
+impl BalaCore {
+    /// Initializes `BalaCore` with persistent SQLite WAL storage (or in-memory if `db_path` is `None`).
+    pub fn new(config: BalaCoreConfig) -> Result<Self> {
         if config.db_path.is_some() {
             std::fs::create_dir_all(&config.data_dir)?;
         }
@@ -168,9 +168,9 @@ impl KuroCore {
         })
     }
 
-    /// Creates a self-contained in-memory [`KuroCore`] instance (ideal for tests and previews).
+    /// Creates a self-contained in-memory [`BalaCore`] instance (ideal for tests and previews).
     pub fn in_memory() -> Result<Self> {
-        Self::new(KuroCoreConfig::in_memory())
+        Self::new(BalaCoreConfig::in_memory())
     }
 
     /// Returns the resolved application data directory.
@@ -212,7 +212,7 @@ impl KuroCore {
         let plugins = self.list_plugins()?;
 
         Ok(CoreBootstrap {
-            app_name: "KuroPlay".to_string(),
+            app_name: "BalaPlay".to_string(),
             version: env!("CARGO_PKG_VERSION").to_string(),
             mpv_live,
             mpv_backend_mode,
@@ -245,12 +245,12 @@ impl KuroCore {
     ) -> Result<LoadMediaOutcome> {
         let trimmed = path.trim();
         if trimmed.is_empty() {
-            return Err(KuroCoreError::InvalidArgument(
+            return Err(BalaCoreError::InvalidArgument(
                 "media path cannot be empty".to_string(),
             ));
         }
 
-        let parsed = kuro_library::parse_media_filename(trimmed);
+        let parsed = bala_library::parse_media_filename(trimmed);
         let probe = probe_override.unwrap_or_else(|| probe_from_parsed(&parsed));
         if let Ok(mut guard) = self.last_probe.write() {
             *guard = probe.clone();
@@ -303,7 +303,7 @@ impl KuroCore {
             "seek" => {
                 let seconds =
                     extract_f64(args, &["seconds", "position", "value"]).ok_or_else(|| {
-                        KuroCoreError::InvalidArgument("seek requires numeric seconds".into())
+                        BalaCoreError::InvalidArgument("seek requires numeric seconds".into())
                     })?;
                 let relative = extract_bool(args, &["relative"]).unwrap_or(false);
                 mpv.seek(seconds, relative)?;
@@ -311,7 +311,7 @@ impl KuroCore {
             "seek_relative" | "seek-relative" => {
                 let seconds =
                     extract_f64(args, &["seconds", "delta", "value"]).ok_or_else(|| {
-                        KuroCoreError::InvalidArgument(
+                        BalaCoreError::InvalidArgument(
                             "seek_relative requires numeric seconds".into(),
                         )
                     })?;
@@ -319,7 +319,7 @@ impl KuroCore {
             }
             "set_volume" | "volume" => {
                 let volume = extract_f64(args, &["volume", "value"]).ok_or_else(|| {
-                    KuroCoreError::InvalidArgument("set_volume requires numeric volume".into())
+                    BalaCoreError::InvalidArgument("set_volume requires numeric volume".into())
                 })?;
                 mpv.set_volume(volume)?;
             }
@@ -330,7 +330,7 @@ impl KuroCore {
             }
             "set_speed" | "speed" => {
                 let speed = extract_f64(args, &["speed", "value"]).ok_or_else(|| {
-                    KuroCoreError::InvalidArgument("set_speed requires numeric speed".into())
+                    BalaCoreError::InvalidArgument("set_speed requires numeric speed".into())
                 })?;
                 mpv.set_speed(speed)?;
             }
@@ -359,14 +359,14 @@ impl KuroCore {
             }
             "add_external_subtitle" | "add_subtitle" => {
                 let sub_path = extract_str(args, &["path", "value"]).ok_or_else(|| {
-                    KuroCoreError::InvalidArgument("add_subtitle requires string path".into())
+                    BalaCoreError::InvalidArgument("add_subtitle requires string path".into())
                 })?;
                 mpv.add_external_subtitle(&sub_path)?;
             }
             "set_oled_shield" => {
                 let value = args.cloned().unwrap_or(serde_json::Value::Null);
                 let cfg: OledShieldConfig = serde_json::from_value(value).map_err(|e| {
-                    KuroCoreError::InvalidArgument(format!("invalid OledShieldConfig: {e}"))
+                    BalaCoreError::InvalidArgument(format!("invalid OledShieldConfig: {e}"))
                 })?;
                 mpv.set_oled_shield(cfg)?;
             }
@@ -382,20 +382,20 @@ impl KuroCore {
                         .filter_map(|item| item.as_str().map(str::to_string))
                         .collect();
                     if strings.is_empty() {
-                        return Err(KuroCoreError::InvalidArgument(
+                        return Err(BalaCoreError::InvalidArgument(
                             "raw command array cannot be empty".into(),
                         ));
                     }
                     let refs: Vec<&str> = strings.iter().map(String::as_str).collect();
                     mpv.command(&refs)?;
                 } else {
-                    return Err(KuroCoreError::InvalidArgument(
+                    return Err(BalaCoreError::InvalidArgument(
                         "raw command requires string or array payload".into(),
                     ));
                 }
             }
             other => {
-                return Err(KuroCoreError::InvalidArgument(format!(
+                return Err(BalaCoreError::InvalidArgument(format!(
                     "unsupported mpv command action: {other}"
                 )));
             }
@@ -495,7 +495,7 @@ impl KuroCore {
         let registry = self
             .plugins
             .read()
-            .map_err(|_| KuroCoreError::LockPoisoned("plugins"))?;
+            .map_err(|_| BalaCoreError::LockPoisoned("plugins"))?;
         Ok(registry.list_slots())
     }
 
@@ -509,7 +509,7 @@ impl KuroCore {
             let mut registry = self
                 .plugins
                 .write()
-                .map_err(|_| KuroCoreError::LockPoisoned("plugins"))?;
+                .map_err(|_| BalaCoreError::LockPoisoned("plugins"))?;
             registry.update_slot_config(slot_id, config)?
         };
 
@@ -538,7 +538,7 @@ impl KuroCore {
             let registry = self
                 .plugins
                 .read()
-                .map_err(|_| KuroCoreError::LockPoisoned("plugins"))?;
+                .map_err(|_| BalaCoreError::LockPoisoned("plugins"))?;
             registry.ai_subtitle.clone()
         };
 
@@ -547,7 +547,7 @@ impl KuroCore {
             None => default_bilingual_ass_path(media_path),
         };
 
-        let result = kuro_plugins::generate_bilingual_subtitle_file(
+        let result = bala_plugins::generate_bilingual_subtitle_file(
             media_path,
             &resolved_output,
             &ai_config,
@@ -574,14 +574,14 @@ impl KuroCore {
     fn lock_mpv(&self) -> Result<std::sync::MutexGuard<'_, MpvController>> {
         self.mpv
             .lock()
-            .map_err(|_| KuroCoreError::LockPoisoned("mpv"))
+            .map_err(|_| BalaCoreError::LockPoisoned("mpv"))
     }
 
     fn collect_plugin_mpv_options(&self) -> Result<Vec<(String, String)>> {
         let registry = self
             .plugins
             .read()
-            .map_err(|_| KuroCoreError::LockPoisoned("plugins"))?;
+            .map_err(|_| BalaCoreError::LockPoisoned("plugins"))?;
 
         let vpy_path = match &registry.interpolation.mode {
             InterpolationMode::VapourSynthRife {
@@ -590,11 +590,11 @@ impl KuroCore {
                 use_tensorrt,
                 ..
             } if registry.interpolation.enabled => {
-                let script_path = self.data_dir.join("scripts").join("kuro_rife.vpy");
+                let script_path = self.data_dir.join("scripts").join("bala_rife.vpy");
                 if let Some(parent) = script_path.parent() {
                     let _ = std::fs::create_dir_all(parent);
                 }
-                match kuro_plugins::write_rife_vpy_script(
+                match bala_plugins::write_rife_vpy_script(
                     &script_path,
                     *target_fps,
                     model,
@@ -652,19 +652,19 @@ pub fn probe_from_parsed(parsed: &ParsedMedia) -> MediaProbe {
     }
 }
 
-/// Resolves the default per-user KuroPlay data directory without needing Tauri.
+/// Resolves the default per-user BalaPlay data directory without needing Tauri.
 pub fn default_data_dir() -> PathBuf {
     #[cfg(target_os = "windows")]
     {
         if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
             if !local_app_data.trim().is_empty() {
-                return PathBuf::from(local_app_data).join("KuroPlay");
+                return PathBuf::from(local_app_data).join("BalaPlay");
             }
         }
     }
     if let Ok(xdg) = std::env::var("XDG_DATA_HOME") {
         if !xdg.trim().is_empty() {
-            return PathBuf::from(xdg).join("kuroplay");
+            return PathBuf::from(xdg).join("balaplay");
         }
     }
     if let Ok(home) = std::env::var("HOME") {
@@ -672,10 +672,10 @@ pub fn default_data_dir() -> PathBuf {
             return PathBuf::from(home)
                 .join(".local")
                 .join("share")
-                .join("kuroplay");
+                .join("balaplay");
         }
     }
-    std::env::temp_dir().join("KuroPlay")
+    std::env::temp_dir().join("BalaPlay")
 }
 
 fn default_media_probe() -> MediaProbe {
@@ -695,9 +695,9 @@ fn default_bilingual_ass_path(media_path: &Path) -> PathBuf {
     let stem = media_path
         .file_stem()
         .and_then(|s| s.to_str())
-        .unwrap_or("kuroplay_sub");
+        .unwrap_or("balaplay_sub");
     let parent = media_path.parent().unwrap_or_else(|| Path::new("."));
-    parent.join(format!("{stem}.kuro-bilingual.ass"))
+    parent.join(format!("{stem}.bala-bilingual.ass"))
 }
 
 fn extract_f64(args: Option<&serde_json::Value>, keys: &[&str]) -> Option<f64> {
@@ -762,7 +762,7 @@ mod tests {
 
     #[test]
     fn probe_from_parsed_detects_4k_dv_and_1080p_anime() {
-        let dv = kuro_library::parse_media_filename(
+        let dv = bala_library::parse_media_filename(
             "Dune.Part.Two.2024.2160p.UHD.BluRay.Remux.DV.HDR10.TrueHD.Atmos.mkv",
         );
         let dv_probe = probe_from_parsed(&dv);
@@ -772,7 +772,7 @@ mod tests {
         assert!(dv_probe.is_hdr10);
         assert_eq!(dv_probe.bit_depth, 10);
 
-        let anime = kuro_library::parse_media_filename(
+        let anime = bala_library::parse_media_filename(
             "[ANi] Frieren Beyond Journeys End - 01 [1080P][Baha][WEB-DL].mp4",
         );
         let anime_probe = probe_from_parsed(&anime);
@@ -784,10 +784,10 @@ mod tests {
 
     #[test]
     fn headless_core_bootstrap_sources_plugins_and_quality_work() {
-        let core = KuroCore::in_memory().expect("create in-memory KuroCore");
+        let core = BalaCore::in_memory().expect("create in-memory BalaCore");
 
         let boot = core.bootstrap().expect("bootstrap snapshot");
-        assert_eq!(boot.app_name, "KuroPlay");
+        assert_eq!(boot.app_name, "BalaPlay");
         assert_eq!(boot.plugins.len(), 3);
 
         let source = MediaSource::new(

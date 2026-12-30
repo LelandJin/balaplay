@@ -1,9 +1,9 @@
 [package]
-name = "kuro-library"
+name = "bala-library"
 version = "0.1.0"
 edition = "2021"
 license-file = "../../LICENSE"
-description = "Headless media library, filename parser, multi-protocol VFS, SQLite WAL store, and TMDB zh-CN metadata scraper for KuroPlay"
+description = "Headless media library, filename parser, multi-protocol VFS, SQLite WAL store, and TMDB zh-CN metadata scraper for BalaPlay"
 
 [dependencies]
 chrono = { version = "0.4", features = ["serde"] }

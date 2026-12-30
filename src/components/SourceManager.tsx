@@ -12,7 +12,7 @@ import {
   Server,
   X,
 } from 'lucide-react';
-import type { AddSourceRequest, MediaSource, SourceKind, TmdbSettings } from '../types/kuro';
+import type { AddSourceRequest, MediaSource, SourceKind, TmdbSettings } from '../types/bala';
 
 interface SourceManagerProps {
   sources: MediaSource[];
@@ -87,7 +87,7 @@ export function SourceManager({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto kuro-scroll bg-black">
+    <div className="flex-1 overflow-y-auto bala-scroll bg-black">
       <div className="mx-auto max-w-[1360px] space-y-8 px-8 py-8">
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
@@ -289,7 +289,7 @@ export function SourceManager({
         ref={dialogRef}
         aria-labelledby={titleId}
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="kuro-dialog"
+        className="bala-dialog"
       >
         <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <h1 id={titleId} className="text-base font-semibold text-white">

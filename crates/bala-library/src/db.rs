@@ -17,7 +17,7 @@ pub struct ItemPlaybackOverrides {
     pub subtitle_track: Option<String>,
 }
 
-/// Persisted media item powering KuroPlay's OLED poster wall and resume playback.
+/// Persisted media item powering BalaPlay's OLED poster wall and resume playback.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MediaItem {
     pub id: String,
@@ -739,7 +739,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let db_path =
-            std::env::temp_dir().join(format!("kuro_wal_test_{}_{}.db", std::process::id(), nanos));
+            std::env::temp_dir().join(format!("bala_wal_test_{}_{}.db", std::process::id(), nanos));
         {
             let db = LibraryDb::open(&db_path).unwrap();
             assert_eq!(db.journal_mode().unwrap().to_ascii_lowercase(), "wal");

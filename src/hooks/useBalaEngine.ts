@@ -4,7 +4,7 @@ import type {
   AppBootstrap,
   GenerateAiSubRequest,
   GenerateAiSubResult,
-  KuroIpcCommands,
+  BalaIpcCommands,
   MediaItem,
   MediaProbe,
   MediaSource,
@@ -21,7 +21,7 @@ import type {
   TmdbSettings,
   WallFilter,
   WindowAttachMpvResult,
-} from '../types/kuro';
+} from '../types/bala';
 import {
   buildPreviewBootstrap,
   DEFAULT_AUDIO_TRACKS,
@@ -34,12 +34,12 @@ export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 }
 
-async function tauriInvoke<K extends keyof KuroIpcCommands>(
+async function tauriInvoke<K extends keyof BalaIpcCommands>(
   command: K,
-  args?: KuroIpcCommands[K]['args'],
-): Promise<KuroIpcCommands[K]['result']> {
+  args?: BalaIpcCommands[K]['args'],
+): Promise<BalaIpcCommands[K]['result']> {
   const { invoke } = await import('@tauri-apps/api/core');
-  return invoke<KuroIpcCommands[K]['result']>(command, args as Record<string, unknown> | undefined);
+  return invoke<BalaIpcCommands[K]['result']>(command, args as Record<string, unknown> | undefined);
 }
 
 function inferProbeFromPath(path: string): MediaProbe {
@@ -106,7 +106,7 @@ function filterCatalog(
   };
 }
 
-export interface KuroEngineState {
+export interface BalaEngineState {
   isTauri: boolean;
   ready: boolean;
   initialOpenPath: string | null;
@@ -139,7 +139,7 @@ export interface KuroEngineState {
   notify: (msg: string) => void;
 }
 
-export function useKuroEngine(): KuroEngineState {
+export function useBalaEngine(): BalaEngineState {
   const tauri = isTauriRuntime();
   const initialRef = useRef<AppBootstrap | null>(null);
   if (!initialRef.current) {
@@ -781,7 +781,7 @@ export function useKuroEngine(): KuroEngineState {
       await new Promise((r) => window.setTimeout(r, 650));
       const base = req.media_path.replace(/\.[^.\\/]+$/, '');
       const res: GenerateAiSubResult = {
-        output_ass_path: `${base}.kuro-ai.zh-CN.ass`,
+        output_ass_path: `${base}.bala-ai.zh-CN.ass`,
         cue_count: 1428,
         elapsed_ms: 18420,
         preview_lines: [

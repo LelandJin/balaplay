@@ -348,7 +348,7 @@ export interface WindowAttachMpvResult {
 /**
  * Exact Tauri v2 IPC command registry shared between React UI and src-tauri/src/commands.rs.
  */
-export interface KuroIpcCommands {
+export interface BalaIpcCommands {
   get_app_bootstrap: { args: Record<string, never>; result: AppBootstrap };
   mpv_load_file: { args: { request: MpvLoadFileRequest }; result: PlaybackState };
   mpv_command: { args: { command: MpvCommandPayload }; result: PlaybackState };

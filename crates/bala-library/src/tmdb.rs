@@ -44,7 +44,7 @@ impl TmdbClient {
             .map(|s| s.trim().to_string())
             .filter(|s| !s.is_empty());
         let http = reqwest::Client::builder()
-            .user_agent("KuroPlay/0.1 (kuro-library)")
+            .user_agent("BalaPlay/0.1 (bala-library)")
             .timeout(Duration::from_secs(15))
             .build()
             .expect("failed to build TMDB reqwest client");

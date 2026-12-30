@@ -7,23 +7,23 @@
 
 :root {
   color-scheme: only dark;
-  --kuro-bg: #000000;
-  --kuro-fg: #f4f4f6;
-  --kuro-muted: #989aa6;
-  --kuro-dim: #636674;
-  --kuro-hairline: rgba(255, 255, 255, 0.08);
-  --kuro-hairline-strong: rgba(255, 255, 255, 0.16);
-  --kuro-accent: #22d3ee;
-  --kuro-accent-dv: #a78bfa;
-  --kuro-accent-hdr: #fbbf24;
-  --kuro-accent-vsr: #34d399;
-  --kuro-accent-atmos: #38bdf8;
+  --bala-bg: #000000;
+  --bala-fg: #f4f4f6;
+  --bala-muted: #989aa6;
+  --bala-dim: #636674;
+  --bala-hairline: rgba(255, 255, 255, 0.08);
+  --bala-hairline-strong: rgba(255, 255, 255, 0.16);
+  --bala-accent: #22d3ee;
+  --bala-accent-dv: #a78bfa;
+  --bala-accent-hdr: #fbbf24;
+  --bala-accent-vsr: #34d399;
+  --bala-accent-atmos: #38bdf8;
   --scrollbar-thumb: #4b4f5c;
   --scrollbar-track: #000000;
 
-  accent-color: var(--kuro-accent);
-  background-color: var(--kuro-bg);
-  color: var(--kuro-fg);
+  accent-color: var(--bala-accent);
+  background-color: var(--bala-bg);
+  color: var(--bala-fg);
 }
 
 html,
@@ -33,15 +33,15 @@ body,
   margin: 0;
   padding: 0;
   background-color: #000000;
-  color: var(--kuro-fg);
+  color: var(--bala-fg);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
 }
 
 /* Transparent root when native libmpv HWND sits behind the Tauri WebView */
-html.kuro-stage-transparent,
-html.kuro-stage-transparent body,
-html.kuro-stage-transparent #root {
+html.bala-stage-transparent,
+html.bala-stage-transparent body,
+html.bala-stage-transparent #root {
   background-color: transparent !important;
 }
 
@@ -52,48 +52,48 @@ html.kuro-stage-transparent #root {
 
 /* Accessible high-contrast focus ring (MWG accessibility guidance) */
 :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--kuro-accent);
+  outline: 2px solid var(--bala-accent);
   outline-offset: 2px;
 }
 
 /* Standard scrollbars with >=3:1 thumb contrast on pure #000000 OLED */
-.kuro-scroll {
+.bala-scroll {
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   scrollbar-width: auto;
 }
 
 @supports not (scrollbar-color: auto) {
-  .kuro-scroll {
+  .bala-scroll {
     scrollbar-width: auto;
   }
 
-  .kuro-scroll::-webkit-scrollbar {
+  .bala-scroll::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
-  .kuro-scroll::-webkit-scrollbar-thumb {
+  .bala-scroll::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border: 2px solid var(--scrollbar-track);
     border-radius: 9999px;
   }
 
-  .kuro-scroll::-webkit-scrollbar-track {
+  .bala-scroll::-webkit-scrollbar-track {
     background: var(--scrollbar-track);
   }
 }
 
 /* Off-screen poster grid deferral (MWG content-visibility guidance) */
-.kuro-poster-deferred {
+.bala-poster-deferred {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px auto 390px;
 }
 
 /* Native <dialog> modal rules (MWG dialog guidance) */
-dialog.kuro-dialog {
+dialog.bala-dialog {
   color-scheme: only dark;
   background-color: #000000;
-  color: var(--kuro-fg);
+  color: var(--bala-fg);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   padding: 0;
@@ -103,16 +103,16 @@ dialog.kuro-dialog {
   box-shadow: 0 24px 96px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
-dialog.kuro-dialog[open] {
+dialog.bala-dialog[open] {
   display: flex;
   flex-direction: column;
 }
 
-dialog.kuro-dialog:modal {
+dialog.bala-dialog:modal {
   overscroll-behavior: contain;
 }
 
-dialog.kuro-dialog::backdrop {
+dialog.bala-dialog::backdrop {
   background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(10px);
   overflow: hidden;
@@ -127,14 +127,14 @@ select:user-invalid {
 }
 
 /* Brand-consistent range slider styling for pure OLED OSD */
-input[type="range"].kuro-range {
+input[type="range"].bala-range {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
 
-input[type="range"].kuro-range::-webkit-slider-runnable-track {
+input[type="range"].bala-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 9999px;
   background: linear-gradient(
@@ -144,7 +144,7 @@ input[type="range"].kuro-range::-webkit-slider-runnable-track {
   );
 }
 
-input[type="range"].kuro-range::-webkit-slider-thumb {
+input[type="range"].bala-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 12px;
@@ -157,23 +157,23 @@ input[type="range"].kuro-range::-webkit-slider-thumb {
   transition: transform 120ms ease;
 }
 
-input[type="range"].kuro-range:hover::-webkit-slider-thumb {
+input[type="range"].bala-range:hover::-webkit-slider-thumb {
   transform: scale(1.22);
 }
 
-input[type="range"].kuro-range::-moz-range-track {
+input[type="range"].bala-range::-moz-range-track {
   height: 4px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.16);
 }
 
-input[type="range"].kuro-range::-moz-range-progress {
+input[type="range"].bala-range::-moz-range-progress {
   height: 4px;
   border-radius: 9999px;
   background: var(--range-fill, #22d3ee);
 }
 
-input[type="range"].kuro-range::-moz-range-thumb {
+input[type="range"].bala-range::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
@@ -195,16 +195,16 @@ input[type="range"].kuro-range::-moz-range-thumb {
 }
 
 /* OLED crisp hairline helper */
-.kuro-hairline {
-  border-color: var(--kuro-hairline);
+.bala-hairline {
+  border-color: var(--bala-hairline);
 }
 
-.kuro-hairline-strong {
-  border-color: var(--kuro-hairline-strong);
+.bala-hairline-strong {
+  border-color: var(--bala-hairline-strong);
 }
 
 /* Toolbar chrome only — never disable text selection on content */
-.kuro-chrome {
+.bala-chrome {
   user-select: none;
 }
 

@@ -183,7 +183,7 @@ pub fn pick_local_media_file_dialog(owner_wid: Option<i64>) -> Result<Option<Str
         "Video Files (*.mp4;*.mkv;*.mov;*.avi;*.webm;*.ts;*.m2ts)\0*.mp4;*.mkv;*.mov;*.avi;*.webm;*.ts;*.m2ts\0All Files (*.*)\0*.*\0\0"
             .encode_utf16()
             .collect();
-    let title: Vec<u16> = "打开本地视频 — KuroPlay\0".encode_utf16().collect();
+    let title: Vec<u16> = "打开本地视频 — BalaPlay\0".encode_utf16().collect();
     let mut file_buf: Vec<u16> = vec![0u16; 4096];
 
     let owner: HWND = owner_wid

@@ -1,12 +1,12 @@
-//! Tauri v2 IPC command handlers matching `src/types/kuro.ts` (`KuroIpcCommands`) 1:1.
+//! Tauri v2 IPC command handlers matching `src/types/bala.ts` (`BalaIpcCommands`) 1:1.
 
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
-use kuro_core::{
-    AiSubtitleConfig, HardwareProfile, InterpolationConfig, InterpolationMode, KuroCore,
+use bala_core::{
+    AiSubtitleConfig, HardwareProfile, InterpolationConfig, InterpolationMode, BalaCore,
     MediaItem, MediaProbe, MediaSource, OledShieldConfig, PlaybackState, PlaybackStats,
     PluginCategory, PluginSlotInfo, PluginStatus, PosterWallQuery, QualityMode, QualityPlan,
     RuntimeTools, ShaderPreset, ShaderRackConfig, SourceKind, SLOT_AI_SUBTITLE,
@@ -17,9 +17,9 @@ use tauri::{State, WebviewWindow};
 
 use crate::win_embed;
 
-/// Shared shell state managed by Tauri, wrapping the headless [`KuroCore`].
+/// Shared shell state managed by Tauri, wrapping the headless [`BalaCore`].
 pub struct ShellState {
-    pub core: Arc<KuroCore>,
+    pub core: Arc<BalaCore>,
     meta: RwLock<ShellMeta>,
 }
 
@@ -37,11 +37,11 @@ struct ShellMeta {
 }
 
 impl ShellState {
-    pub fn new(core: Arc<KuroCore>) -> Self {
+    pub fn new(core: Arc<BalaCore>) -> Self {
         Self::with_initial_open_path(core, None)
     }
 
-    pub fn with_initial_open_path(core: Arc<KuroCore>, initial_open_path: Option<String>) -> Self {
+    pub fn with_initial_open_path(core: Arc<BalaCore>, initial_open_path: Option<String>) -> Self {
         Self {
             core,
             meta: RwLock::new(ShellMeta {
@@ -65,7 +65,7 @@ impl ShellState {
 }
 
 // ---------------------------------------------------------------------------
-// DTOs matching `src/types/kuro.ts` exactly
+// DTOs matching `src/types/bala.ts` exactly
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -990,7 +990,7 @@ pub async fn handle_generate_ai_sub(
 }
 
 // ---------------------------------------------------------------------------
-// Mapping helpers between `kuro-core` types and `src/types/kuro.ts` contracts
+// Mapping helpers between `bala-core` types and `src/types/bala.ts` contracts
 // ---------------------------------------------------------------------------
 
 fn map_playback_state(
@@ -1220,8 +1220,8 @@ fn map_media_source(source: MediaSource, item_count: usize) -> MediaSourceDto {
 }
 
 fn map_media_item(item: MediaItem, source_kind: SourceKind) -> MediaItemDto {
-    let parsed = kuro_core::library::parse_media_filename(&item.file_name);
-    let mut probe = kuro_core::probe_from_parsed(&parsed);
+    let parsed = bala_core::library::parse_media_filename(&item.file_name);
+    let mut probe = bala_core::probe_from_parsed(&parsed);
     if item.is_anime {
         probe.is_anime = true;
     }
@@ -1305,7 +1305,7 @@ fn map_plugin_slot_to_ui(slot: PluginSlotInfo, tools: &RuntimeTools) -> PluginSl
                 found.push("whisper-cli".to_string());
             }
             let (whisper_mode, bin_path, model_path, http_endpoint, use_cuda) = match cfg.whisper {
-                kuro_core::plugins::WhisperBackend::WhisperCppCli {
+                bala_core::plugins::WhisperBackend::WhisperCppCli {
                     bin_path,
                     model_path,
                     use_cuda,
@@ -1316,7 +1316,7 @@ fn map_plugin_slot_to_ui(slot: PluginSlotInfo, tools: &RuntimeTools) -> PluginSl
                     "http://127.0.0.1:8178/inference".to_string(),
                     use_cuda,
                 ),
-                kuro_core::plugins::WhisperBackend::WhisperHttpServer { endpoint } => (
+                bala_core::plugins::WhisperBackend::WhisperHttpServer { endpoint } => (
                     "http_server",
                     "whisper-cli.exe".to_string(),
                     "models/ggml-large-v3-turbo.bin".to_string(),
@@ -1411,7 +1411,7 @@ fn map_plugin_slot_to_ui(slot: PluginSlotInfo, tools: &RuntimeTools) -> PluginSl
                 .shader_dir
                 .map(|p| p.display().to_string())
                 .unwrap_or_else(|| {
-                    kuro_core::plugins::default_shader_dir()
+                    bala_core::plugins::default_shader_dir()
                         .display()
                         .to_string()
                 });
@@ -1455,7 +1455,7 @@ fn translate_ui_plugin_config_to_core(
                 .and_then(|v| v.as_str())
                 .unwrap_or("cuda_cli");
             cfg.whisper = if mode == "http_server" {
-                kuro_core::plugins::WhisperBackend::WhisperHttpServer {
+                bala_core::plugins::WhisperBackend::WhisperHttpServer {
                     endpoint: ui_config
                         .get("whisper_http_endpoint")
                         .and_then(|v| v.as_str())
@@ -1463,7 +1463,7 @@ fn translate_ui_plugin_config_to_core(
                         .to_string(),
                 }
             } else {
-                kuro_core::plugins::WhisperBackend::WhisperCppCli {
+                bala_core::plugins::WhisperBackend::WhisperCppCli {
                     bin_path: PathBuf::from(
                         ui_config
                             .get("whisper_bin_path")
@@ -1599,7 +1599,7 @@ mod tests {
     use super::*;
 
     fn test_shell_state() -> ShellState {
-        let core = Arc::new(KuroCore::in_memory().expect("in-memory core"));
+        let core = Arc::new(BalaCore::in_memory().expect("in-memory core"));
         ShellState::new(core)
     }
 

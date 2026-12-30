@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-/// Unified error type for `kuro-library`.
+/// Unified error type for `bala-library`.
 #[derive(Debug, Error)]
 pub enum LibraryError {
     #[error("database error: {0}")]

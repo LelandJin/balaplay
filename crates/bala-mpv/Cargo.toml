@@ -1,9 +1,9 @@
 [package]
-name = "kuro-mpv"
+name = "bala-mpv"
 version = "0.1.0"
 edition = "2021"
 license-file = "../../LICENSE"
-description = "Dynamic libmpv v0.40+ C-ABI bindings, hardware-adaptive HDR/DV/VSR auto-quality pipeline, and playback controller for KuroPlay"
+description = "Dynamic libmpv v0.40+ C-ABI bindings, hardware-adaptive HDR/DV/VSR auto-quality pipeline, and playback controller for BalaPlay"
 
 [dependencies]
 libloading = "0.8"

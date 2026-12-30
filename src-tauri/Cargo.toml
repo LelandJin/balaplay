@@ -1,16 +1,16 @@
 [package]
-name = "kuroplay"
+name = "balaplay"
 version = "0.1.0"
 edition = "2021"
 license-file = "../LICENSE"
-description = "KuroPlay Tauri v2 pure #000000 OLED desktop shell wired to headless kuro-core"
+description = "BalaPlay Tauri v2 pure #000000 OLED desktop shell wired to headless bala-core"
 
 [lib]
-name = "kuroplay_lib"
+name = "balaplay_lib"
 crate-type = ["rlib"]
 
 [[bin]]
-name = "kuroplay"
+name = "balaplay"
 path = "src/main.rs"
 
 [features]
@@ -21,7 +21,7 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-kuro-core = { path = "../crates/kuro-core" }
+bala-core = { path = "../crates/bala-core" }
 raw-window-handle = "0.6"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

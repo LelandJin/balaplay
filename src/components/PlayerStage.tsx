@@ -27,7 +27,7 @@ import type {
   PlaybackState,
   PlaybackStats,
   QualityMode,
-} from '../types/kuro';
+} from '../types/bala';
 import { formatDuration, getQualityLabel } from '../utils/format';
 import { MediaBadgePill } from './MediaBadgePill';
 
@@ -91,9 +91,9 @@ export function PlayerStage({
   // Transparent root when running inside Tauri over native libmpv HWND
   useEffect(() => {
     if (!isTauri) return;
-    document.documentElement.classList.add('kuro-stage-transparent');
+    document.documentElement.classList.add('bala-stage-transparent');
     return () => {
-      document.documentElement.classList.remove('kuro-stage-transparent');
+      document.documentElement.classList.remove('bala-stage-transparent');
     };
   }, [isTauri]);
 
@@ -315,7 +315,7 @@ export function PlayerStage({
 
       {/* Top Floating OSD Bar */}
       <header
-        className={`kuro-chrome relative z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/95 via-black/70 to-transparent px-6 pb-8 pt-4 transition-opacity duration-200 ${
+        className={`bala-chrome relative z-20 flex items-center justify-between gap-4 bg-gradient-to-b from-black/95 via-black/70 to-transparent px-6 pb-8 pt-4 transition-opacity duration-200 ${
           osdVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -389,7 +389,7 @@ export function PlayerStage({
 
       {/* Bottom Floating PotPlayer-grade OSD */}
       <footer
-        className={`kuro-chrome relative z-20 bg-gradient-to-t from-black via-black/90 to-transparent px-6 pb-5 pt-10 transition-opacity duration-200 ${
+        className={`bala-chrome relative z-20 bg-gradient-to-t from-black via-black/90 to-transparent px-6 pb-5 pt-10 transition-opacity duration-200 ${
           osdVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -429,11 +429,11 @@ export function PlayerStage({
               />
             )}
 
-            <label htmlFor="kuro-seek-slider" className="visually-hidden">
+            <label htmlFor="bala-seek-slider" className="visually-hidden">
               播放进度条
             </label>
             <input
-              id="kuro-seek-slider"
+              id="bala-seek-slider"
               type="range"
               min={0}
               max={Math.max(1, playback.duration_secs)}
@@ -448,7 +448,7 @@ export function PlayerStage({
                   '--range-fill': '#22d3ee',
                 } as React.CSSProperties
               }
-              className="kuro-range w-full"
+              className="bala-range w-full"
             />
           </div>
 
@@ -545,11 +545,11 @@ export function PlayerStage({
                   <Volume2 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
                 )}
               </button>
-              <label htmlFor="kuro-volume-slider" className="visually-hidden">
+              <label htmlFor="bala-volume-slider" className="visually-hidden">
                 音量调节
               </label>
               <input
-                id="kuro-volume-slider"
+                id="bala-volume-slider"
                 type="range"
                 min={0}
                 max={130}
@@ -561,7 +561,7 @@ export function PlayerStage({
                     '--range-fill': '#38bdf8',
                   } as React.CSSProperties
                 }
-                className="kuro-range w-20"
+                className="bala-range w-20"
               />
               <span className="w-8 font-mono text-[11px] text-white/75">
                 {playback.is_muted ? '0%' : `${playback.volume}%`}

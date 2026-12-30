@@ -64,25 +64,25 @@ impl Default for ShaderRackConfig {
     }
 }
 
-/// Return the default per-user shader directory (`%LOCALAPPDATA%\KuroPlay\shaders` on Windows).
+/// Return the default per-user shader directory (`%LOCALAPPDATA%\BalaPlay\shaders` on Windows).
 pub fn default_shader_dir() -> PathBuf {
     #[cfg(windows)]
     {
         if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
             if !local_app_data.trim().is_empty() {
                 return PathBuf::from(local_app_data)
-                    .join("KuroPlay")
+                    .join("BalaPlay")
                     .join("shaders");
             }
         }
-        PathBuf::from("KuroPlay").join("shaders")
+        PathBuf::from("BalaPlay").join("shaders")
     }
 
     #[cfg(not(windows))]
     {
         if let Ok(xdg_data) = std::env::var("XDG_DATA_HOME") {
             if !xdg_data.trim().is_empty() {
-                return PathBuf::from(xdg_data).join("kuroplay").join("shaders");
+                return PathBuf::from(xdg_data).join("balaplay").join("shaders");
             }
         }
         if let Ok(home) = std::env::var("HOME") {
@@ -90,7 +90,7 @@ pub fn default_shader_dir() -> PathBuf {
                 return PathBuf::from(home)
                     .join(".local")
                     .join("share")
-                    .join("kuroplay")
+                    .join("balaplay")
                     .join("shaders");
             }
         }

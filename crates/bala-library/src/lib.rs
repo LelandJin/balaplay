@@ -338,7 +338,7 @@ mod tests {
                 .unwrap()
                 .as_nanos();
             let dir = std::env::temp_dir().join(format!(
-                "kuro_mgr_{}_{}_{}",
+                "bala_mgr_{}_{}_{}",
                 prefix,
                 std::process::id(),
                 nanos

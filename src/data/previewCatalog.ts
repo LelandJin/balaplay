@@ -8,7 +8,7 @@ import type {
   PlaybackStats,
   PluginSlotInfo,
   QualityMode,
-} from '../types/kuro';
+} from '../types/bala';
 
 function encodeSvg(svg: string): string {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
@@ -135,7 +135,7 @@ export const PREVIEW_SOURCES: MediaSource[] = [
     name: 'ROG NAS 万兆影库 (SMB)',
     kind: 'Smb',
     endpoint: '\\\\192.168.50.10\\Cinema',
-    username: 'kuro',
+    username: 'bala',
     enabled: true,
     item_count: 186,
     last_scanned_at: '2026-12-18 01:12',
@@ -542,11 +542,11 @@ export const PREVIEW_PLUGINS: PluginSlotInfo[] = [
     category: 'shader',
     status: 'Ready',
     description:
-      '内置 ArtCNN、FSRCNNX 与 Anime4K Mode A/B/C 预设，支持加载 %LOCALAPPDATA%\\KuroPlay\\shaders 自定义 .glsl 管线。',
+      '内置 ArtCNN、FSRCNNX 与 Anime4K Mode A/B/C 预设，支持加载 %LOCALAPPDATA%\\BalaPlay\\shaders 自定义 .glsl 管线。',
     detected_tools: ['gpu-next (libplacebo)', 'D3D11 compute shaders'],
     config: {
       preset: 'ArtCnn',
-      shader_dir: '%LOCALAPPDATA%\\KuroPlay\\shaders',
+      shader_dir: '%LOCALAPPDATA%\\BalaPlay\\shaders',
       custom_shaders: [],
     },
   },
@@ -692,7 +692,7 @@ export function resolveQualityStats(
   let rifeTargetFps: number | null = null;
   if (interpolationMode === 'VapourSynthRife') {
     rifeTargetFps = rifeFps;
-    mpvOptions.push(['vf-append', `vapoursynth=kuro_rife_${rifeFps}fps.vpy`]);
+    mpvOptions.push(['vf-append', `vapoursynth=bala_rife_${rifeFps}fps.vpy`]);
   } else if (interpolationMode === 'MpvSmooth') {
     mpvOptions.push(['video-sync', 'display-resample'], ['interpolation', 'yes'], ['tscale', 'oversample']);
   }

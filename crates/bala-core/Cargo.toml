@@ -1,0 +1,16 @@
+[package]
+name = "bala-core"
+version = "0.1.0"
+edition = "2021"
+license-file = "../../LICENSE"
+description = "UI-agnostic headless core facade orchestrating bala-mpv, bala-library, and bala-plugins for BalaPlay"
+
+[dependencies]
+bala-library = { path = "../bala-library" }
+bala-mpv = { path = "../bala-mpv" }
+bala-plugins = { path = "../bala-plugins" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "macros", "fs"] }
+tracing = "0.1"

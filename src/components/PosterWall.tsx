@@ -11,7 +11,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import type { MediaItem, QualityMode, QueryWallResponse, WallFilter } from '../types/kuro';
+import type { MediaItem, QualityMode, QueryWallResponse, WallFilter } from '../types/bala';
 import { formatDuration, formatRemaining, formatResumePercent, getQualityLabel } from '../utils/format';
 import { MediaBadgePill } from './MediaBadgePill';
 
@@ -145,7 +145,7 @@ export function PosterWall({
 
   return (
     <div
-      className="relative flex-1 overflow-y-auto kuro-scroll bg-black"
+      className="relative flex-1 overflow-y-auto bala-scroll bg-black"
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -460,7 +460,7 @@ export function PosterWall({
                   <article
                     key={item.id}
                     className={`group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-black transition hover:border-white/25 ${
-                      idx >= 5 ? 'kuro-poster-deferred' : ''
+                      idx >= 5 ? 'bala-poster-deferred' : ''
                     }`}
                   >
                     <button
@@ -538,7 +538,7 @@ export function PosterWall({
         ref={openDialogRef}
         aria-labelledby={dialogTitleId}
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="kuro-dialog"
+        className="bala-dialog"
       >
         <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <h1 id={dialogTitleId} className="text-base font-semibold text-white">

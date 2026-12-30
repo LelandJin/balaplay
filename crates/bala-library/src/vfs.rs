@@ -344,7 +344,7 @@ impl Default for VfsClient {
 impl VfsClient {
     pub fn new() -> Self {
         let http = reqwest::Client::builder()
-            .user_agent("KuroPlay/0.1 (kuro-library)")
+            .user_agent("BalaPlay/0.1 (bala-library)")
             .timeout(Duration::from_secs(30))
             .build()
             .expect("failed to build reqwest client");
@@ -950,7 +950,7 @@ mod tests {
                 .unwrap()
                 .as_nanos();
             let dir = std::env::temp_dir().join(format!(
-                "kuro_vfs_{}_{}_{}",
+                "bala_vfs_{}_{}_{}",
                 prefix,
                 std::process::id(),
                 nanos

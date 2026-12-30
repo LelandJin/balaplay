@@ -1,5 +1,5 @@
 import { Activity, Check, Cpu, Monitor, Shield, Sparkles, X, Zap } from 'lucide-react';
-import type { HardwareProfile, OledShieldConfig, PlaybackStats, QualityMode } from '../types/kuro';
+import type { HardwareProfile, OledShieldConfig, PlaybackStats, QualityMode } from '../types/bala';
 
 interface QualityPanelProps {
   activeMode: QualityMode;
@@ -123,7 +123,7 @@ export function QualityPanel({
         </div>
       </div>
 
-      <div className="mt-6 grid flex-1 grid-cols-1 gap-6 overflow-y-auto kuro-scroll lg:grid-cols-12">
+      <div className="mt-6 grid flex-1 grid-cols-1 gap-6 overflow-y-auto bala-scroll lg:grid-cols-12">
         {/* Left: One-click Pipeline Selector */}
         <section className="space-y-3 lg:col-span-7">
           <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
@@ -212,7 +212,7 @@ export function QualityPanel({
                     '--range-fill': '#22d3ee',
                   } as React.CSSProperties
                 }
-                className="kuro-range w-full"
+                className="bala-range w-full"
               />
             </div>
 
@@ -237,7 +237,7 @@ export function QualityPanel({
                     '--range-fill': '#a78bfa',
                   } as React.CSSProperties
                 }
-                className="kuro-range w-full"
+                className="bala-range w-full"
               />
             </div>
           </div>
@@ -284,7 +284,7 @@ export function TechHudOverlay({ stats, onClose, align = 'left' }: TechHudOverla
       <div className="mb-3 flex items-center justify-between border-b border-white/[0.08] pb-2">
         <div className="flex items-center gap-2">
           <Zap className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-          <span className="font-semibold tracking-wider text-white">KUROPLAY TELEMETRY · SHIFT+I</span>
+          <span className="font-semibold tracking-wider text-white">BALAPLAY TELEMETRY · SHIFT+I</span>
         </div>
         <button
           type="button"

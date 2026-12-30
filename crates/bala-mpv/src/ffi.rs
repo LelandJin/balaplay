@@ -173,17 +173,17 @@ pub fn platform_libmpv_filename() -> &'static str {
 /// Build an ordered list of candidate paths to locate `libmpv-2.dll` (or platform equivalent).
 ///
 /// Search order:
-/// 1. `KUROPLAY_LIBMPV_PATH` environment variable (if set).
+/// 1. `BALAPLAY_LIBMPV_PATH` environment variable (if set).
 /// 2. Executable directory (`<exe_dir>/libmpv-2.dll`, `<exe_dir>/bin/libmpv-2.dll`)
 ///    plus up to 4 ancestor `bin/libmpv-2.dll` directories (supports `cargo test` & `tauri dev`).
 /// 3. Current working directory (`./libmpv-2.dll`, `./bin/libmpv-2.dll`, ancestor `bin/libmpv-2.dll`).
-/// 4. `%LOCALAPPDATA%\KuroPlay\bin\libmpv-2.dll` (Windows).
+/// 4. `%LOCALAPPDATA%\BalaPlay\bin\libmpv-2.dll` (Windows).
 /// 5. Bare library name to let the OS loader search `PATH` / standard system library dirs.
 pub fn candidate_dll_paths() -> Vec<PathBuf> {
     let lib_name = platform_libmpv_filename();
     let mut candidates: Vec<PathBuf> = Vec::new();
 
-    if let Ok(explicit) = std::env::var("KUROPLAY_LIBMPV_PATH") {
+    if let Ok(explicit) = std::env::var("BALAPLAY_LIBMPV_PATH") {
         let trimmed = explicit.trim();
         if !trimmed.is_empty() {
             candidates.push(PathBuf::from(trimmed));
@@ -225,7 +225,7 @@ pub fn candidate_dll_paths() -> Vec<PathBuf> {
         if !trimmed.is_empty() {
             candidates.push(
                 PathBuf::from(trimmed)
-                    .join("KuroPlay")
+                    .join("BalaPlay")
                     .join("bin")
                     .join(lib_name),
             );

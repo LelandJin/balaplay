@@ -10,7 +10,7 @@ import {
   Tv,
   Upload,
 } from 'lucide-react';
-import { useKuroEngine } from './hooks/useKuroEngine';
+import { useBalaEngine } from './hooks/useBalaEngine';
 import { PosterWall } from './components/PosterWall';
 import { PlayerStage } from './components/PlayerStage';
 import { QualityPanel, TechHudOverlay } from './components/QualityHud';
@@ -21,7 +21,7 @@ import { formatDuration, getQualityLabel } from './utils/format';
 type NavTab = 'wall' | 'sources' | 'plugins' | 'quality';
 
 export default function App() {
-  const engine = useKuroEngine();
+  const engine = useBalaEngine();
   const initialParams =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
   const initialTabParam = initialParams?.get('tab');
@@ -102,7 +102,7 @@ export default function App() {
     };
   }, [engine.isTauri, handleOpenLocalPath]);
 
-  // Global Shift+I shortcut for Technical HUD anywhere in KuroPlay
+  // Global Shift+I shortcut for Technical HUD anywhere in BalaPlay
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (showPlayer) return; // PlayerStage handles its own shortcuts
@@ -200,14 +200,14 @@ export default function App() {
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-black text-white">
       <a
-        href="#kuro-main-content"
+        href="#bala-main-content"
         className="visually-hidden fixed left-3 top-3 z-50 rounded-lg bg-cyan-300 px-3 py-1.5 text-xs font-semibold text-black"
       >
         跳到主内容
       </a>
 
       {/* Pure #000000 OLED Navigation Rail */}
-      <aside className="kuro-chrome flex w-[76px] shrink-0 flex-col items-center justify-between border-r border-white/[0.08] bg-black py-5 lg:w-[216px] lg:items-stretch lg:px-4">
+      <aside className="bala-chrome flex w-[76px] shrink-0 flex-col items-center justify-between border-r border-white/[0.08] bg-black py-5 lg:w-[216px] lg:items-stretch lg:px-4">
         <div className="space-y-6">
           {/* Brand */}
           <div className="flex items-center justify-center gap-2.5 lg:justify-start lg:px-2">
@@ -215,7 +215,7 @@ export default function App() {
               <Tv className="h-4 w-4 text-cyan-300" aria-hidden="true" />
             </div>
             <div className="hidden min-w-0 lg:block">
-              <p className="text-sm font-bold tracking-tight text-white">KuroPlay</p>
+              <p className="text-sm font-bold tracking-tight text-white">BalaPlay</p>
               <p className="font-mono text-[10px] tracking-[0.14em] text-cyan-300/80">
                 PURE OLED · HDR
               </p>
@@ -278,7 +278,7 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col bg-black">
         {/* Top OLED Status Hairline */}
-        <header className="kuro-chrome flex h-12 shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-black px-6">
+        <header className="bala-chrome flex h-12 shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-black px-6">
           <div className="flex min-w-0 items-center gap-3 font-mono text-[11px] text-white/55">
             <span className="inline-flex items-center gap-1.5 text-white/85">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
@@ -347,7 +347,7 @@ export default function App() {
           </div>
         </header>
 
-        <main id="kuro-main-content" tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
+        <main id="bala-main-content" tabIndex={-1} className="flex min-h-0 flex-1 flex-col outline-none">
           {activeTab === 'wall' && (
               <PosterWall
                 isTauri={engine.isTauri}

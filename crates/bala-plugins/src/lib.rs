@@ -49,7 +49,7 @@ pub enum PluginError {
     AiSubtitle(#[from] AiSubtitleError),
 }
 
-/// Functional category for a KuroPlay plugin slot.
+/// Functional category for a BalaPlay plugin slot.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PluginCategory {
@@ -67,7 +67,7 @@ pub enum PluginStatus {
     Disabled,
 }
 
-/// Unified descriptor for a plugin slot exposed to `kuro-core` and the UI.
+/// Unified descriptor for a plugin slot exposed to `bala-core` and the UI.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PluginSlotInfo {
     pub id: String,
@@ -397,7 +397,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let dir = std::env::temp_dir().join(format!(
-            "kuro_plugins_test_{label}_{}_{nanos}",
+            "bala_plugins_test_{label}_{}_{nanos}",
             std::process::id()
         ));
         fs::create_dir_all(&dir).unwrap();
@@ -454,8 +454,8 @@ mod tests {
             SubtitleCue {
                 start_ms: 1_250,
                 end_ms: 4_500,
-                original: "Welcome to KuroPlay.\nPure OLED black.".to_string(),
-                translated: Some("欢迎使用 KuroPlay。\n纯粹 OLED 漆黑。".to_string()),
+                original: "Welcome to BalaPlay.\nPure OLED black.".to_string(),
+                translated: Some("欢迎使用 BalaPlay。\n纯粹 OLED 漆黑。".to_string()),
             },
             SubtitleCue {
                 start_ms: 5_000,
@@ -474,7 +474,7 @@ mod tests {
         assert!(ass
             .contains("Style: Secondary,Segoe UI,38,&H00B8C0CC,&H000000FF,&H00000000,&H90000000"));
         assert!(ass.contains(
-            r"Dialogue: 0,0:00:01.25,0:00:04.50,Primary,,0,0,0,,欢迎使用 KuroPlay。\N纯粹 OLED 漆黑。\N{\rSecondary}Welcome to KuroPlay.\NPure OLED black."
+            r"Dialogue: 0,0:00:01.25,0:00:04.50,Primary,,0,0,0,,欢迎使用 BalaPlay。\N纯粹 OLED 漆黑。\N{\rSecondary}Welcome to BalaPlay.\NPure OLED black."
         ));
         assert!(ass.contains(
             "Dialogue: 0,0:00:05.00,0:00:07.25,Primary,,0,0,0,,Untranslated fallback line."
@@ -613,10 +613,10 @@ mod tests {
                 use_tensorrt: true,
                 vspipe_path: None,
             },
-            Some(Path::new(r"C:\KuroPlay\rife_120.vpy")),
+            Some(Path::new(r"C:\BalaPlay\rife_120.vpy")),
         );
         let vf = rife.iter().find(|(k, _)| k == "vf").unwrap();
-        assert!(vf.1.starts_with(r"vapoursynth=C\:/KuroPlay/rife_120.vpy:"));
+        assert!(vf.1.starts_with(r"vapoursynth=C\:/BalaPlay/rife_120.vpy:"));
         assert!(rife.contains(&("hwdec".to_string(), "auto-copy".to_string())));
     }
 
@@ -638,7 +638,7 @@ mod tests {
             "shaders/Anime4K_Clamp_Highlights.glsl:shaders/Anime4K_Upscale_CNN_x2_VL.glsl"
         );
 
-        let dir = Path::new("/opt/kuroplay/shaders");
+        let dir = Path::new("/opt/balaplay/shaders");
         let anime_win = build_glsl_shaders_value(&ShaderPreset::Anime4kModeA, Some(dir), true)
             .expect("Anime4kModeA must produce shaders");
         let anime_unix = build_glsl_shaders_value(&ShaderPreset::Anime4kModeA, Some(dir), false)

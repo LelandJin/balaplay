@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/kuro-mpv",
-    "crates/kuro-library",
-    "crates/kuro-plugins",
-    "crates/kuro-core",
+    "crates/bala-mpv",
+    "crates/bala-library",
+    "crates/bala-plugins",
+    "crates/bala-core",
     "src-tauri",
 ]

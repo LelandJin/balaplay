@@ -1,5 +1,5 @@
-//! `kuro-mpv`: Dynamic `libmpv` v0.40+ engine, hardware-adaptive HDR/DV/VSR auto-quality
-//! pipeline, and high-level [`MpvController`] for KuroPlay.
+//! `bala-mpv`: Dynamic `libmpv` v0.40+ engine, hardware-adaptive HDR/DV/VSR auto-quality
+//! pipeline, and high-level [`MpvController`] for BalaPlay.
 //!
 //! Zero static `.lib` dependency: dynamically loads `libmpv-2.dll` via [`libloading`]
 //! and degrades gracefully into [`BackendMode::Unavailable`] when the runtime DLL is
@@ -88,7 +88,7 @@ impl MpvController {
 
         let mut instance = lib.create_instance()?;
 
-        // Baseline KuroPlay options adapted to the detected GPU and display profile.
+        // Baseline BalaPlay options adapted to the detected GPU and display profile.
         let vo = config.vo_override.as_deref().unwrap_or("gpu-next");
         let dither = hardware.recommended_dither_depth();
         let base_options: &[(&str, &str)] = &[

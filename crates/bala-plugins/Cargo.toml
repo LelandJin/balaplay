@@ -1,9 +1,9 @@
 [package]
-name = "kuro-plugins"
+name = "bala-plugins"
 version = "0.1.0"
 edition = "2021"
 license-file = "../../LICENSE"
-description = "Local AI subtitle, frame interpolation, and GLSL shader plugin slots for KuroPlay"
+description = "Local AI subtitle, frame interpolation, and GLSL shader plugin slots for BalaPlay"
 
 [dependencies]
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
